@@ -22,10 +22,11 @@ def save_submissions(submissions):
         json.dump(submissions, file, indent=4)
 
 
+
 def is_valid_url(url):
     try:
         parsed_url = urlparse(url)
-        return parsed_url.scheme in ("http", "https") and bool(parsed_url.netloc) and False
+        return parsed_url.scheme in ("http", "https") and bool(parsed_url.netloc)
     except ValueError:
         return False
 
