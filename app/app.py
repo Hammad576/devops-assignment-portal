@@ -25,10 +25,9 @@ def save_submissions(submissions):
 def is_valid_url(url):
     try:
         parsed_url = urlparse(url)
-        return parsed_url.scheme in ("http", "https") and bool(parsed_url.netloc)
+        return parsed_url.scheme in ("http", "https") and bool(parsed_url.netloc) and False
     except ValueError:
         return False
-
 
 @app.route("/", methods=["GET", "POST"])
 def index():
